@@ -1,0 +1,62 @@
+{
+  "name": "print-halaman-1-pdf-desktop",
+  "version": "1.0.0",
+  "description": "Standalone desktop wrapper untuk Print Halaman 1 PDF (minimal Windows 7 32-bit)",
+  "main": "main.js",
+  "author": "Print Halaman 1 PDF",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "build:win7": "electron-builder --win portable nsis --ia32",
+    "build:win7-portable": "electron-builder --win portable --ia32",
+    "build:win7-nsis": "electron-builder --win nsis --ia32"
+  },
+  "devDependencies": {
+    "electron": "22.3.27",
+    "electron-builder": "24.13.3"
+  },
+  "build": {
+    "appId": "com.printhalaman1pdf.desktop",
+    "productName": "Print Halaman 1 PDF",
+    "asar": false,
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "app/**/*",
+      "build/icon.png",
+      "build/icon.ico"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "ia32"
+          ]
+        },
+        {
+          "target": "nsis",
+          "arch": [
+            "ia32"
+          ]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "Print-Halaman-1-PDF-Portable-Win7-32bit.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Print Halaman 1 PDF",
+      "artifactName": "Print-Halaman-1-PDF-Setup-Win7-32bit.${ext}"
+    }
+  }
+}
