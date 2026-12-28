@@ -1,0 +1,36 @@
+name: Build Print Halaman 1 PDF (Win7 32-bit)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  build-win7-ia32:
+    runs-on: windows-2022
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 18
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Install dependencies (Electron 22.3.27)
+        run: npm install
+
+      - name: Build Windows 7 32-bit Portable & Setup EXE
+        run: npm run build:win7
+
+      - name: Upload EXE Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Print-Halaman-1-PDF-Win7-32bit
+          path: |
+            dist/Print-Halaman-1-PDF-Portable-Win7-32bit.exe
+            dist/Print-Halaman-1-PDF-Setup-Win7-32bit.exe
+          if-no-files-found: error
